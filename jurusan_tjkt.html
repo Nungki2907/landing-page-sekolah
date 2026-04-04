@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK Alensia - TJKT</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { padding-top: 0; margin: 0; }
+    .navbar { background-color: #0d6efd !important; padding: 0.5rem 0; }
+    .navbar-brand { display: flex; align-items: center; }
+    .logo { height: 65px; width: 65px; object-fit: cover; border-radius: 50%; margin-right: 10px; }
+
+    @media (min-width: 992px) { 
+      .navbar-nav { margin-left: 685px !important; } 
+      .container { padding-left: 15px !important; padding-right: 15px !important; } 
+    }
+
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background-color: #0d6efd;
+        padding: 1rem;
+        border-radius: 0 0 10px 10px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+        width: 100%;
+      }
+      .navbar-collapse.show {
+        max-height: 85vh;
+        opacity: 1;
+        transform: translateY(0);
+        overflow-y: auto;
+      }
+      .navbar-collapse.collapsing { transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease; }
+      .navbar-nav { margin-left: 0 !important; text-align: center !important; width: 100%; display: flex !important; flex-direction: column !important; align-items: center !important; }
+      .navbar-nav .nav-item { text-align: center !important; width: 100%; display: flex; justify-content: center; }
+      .navbar-nav .nav-link { text-align: center !important; padding-left: 0 !important; display: inline-block; width: auto; }
+      .logo { height: 50px; width: 50px; }
+
+      .dropdown-menu {
+        width: 140px !important; 
+        min-width: 0 !important;
+        padding: 5px 0 !important;
+      }
+      .dropdown-item {
+        text-align: center;
+        color: #fff;
+        padding: 5px 10px !important;
+        font-size: 0.875rem !important;
+      }
+      .dropdown-item:hover { background-color: rgba(255,255,255,0.1); }
+    }
+
+    @media (min-width: 992px) {
+      .navbar .dropdown-menu {
+        position: absolute;
+        min-width: 120px !important; 
+        width: auto !important;
+        padding: 0.25rem 0 !important;
+      }
+      .navbar .dropdown-item {
+        padding: 0.25rem 0.75rem !important;
+        font-size: 0.875rem !important;
+      }
+    }
+
+    .progress-striped {
+      background-image: linear-gradient(
+        45deg,
+        rgba(255,255,255,0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255,255,255,0.15) 50%,
+        rgba(255,255,255,0.15) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 1rem 1rem;
+    }
+
+    .text-accent { color: #1e3a8a; }
+    .bg-accent { background-color: #1e3a8a; }
+    .hover-bg-accent:hover { background-color: #16296b; }
+
+    header { margin-top: 20px; }
+    img { max-width: 100%; height: auto; }
+
+    @media (max-width: 1024px) { main { grid-template-columns: 1fr !important; } }
+  </style>
+</head>
+
+<body class="bg-[#f4f7f6] text-gray-800 antialiased">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow fixed-top" style="height: 75px;">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">
+        <img src="ASSET/Biru_Tua_dan_Putih_Klasik_Kelas_Logo-removebg-preview (1).png" alt="SMK ALENSIA" class="logo">
+        SMK ALENSIA
+      </a>
+      <button class="navbar-toggler" type="button" id="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="navbar-collapse container-fluid" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Tentang</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Visi Misi</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Data Siswa</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Jurusan</a>
+            <ul class="dropdown-menu dropdown-menu-dark shadow-lg">
+              <li><a class="dropdown-item" href="jurusan_pplg.html">PPLG</a></li>
+              <li><a class="dropdown-item" href="jurusan_tjkt.html">TJKT</a></li>
+              <li><a class="dropdown-item" href="jurusan_kuliner.html">Kuliner</a></li>
+              <li><a class="dropdown-item" href="jurusan_busana.html">Busana</a></li>
+              <li><a class="dropdown-item" href="jurusan_tsm.html">Otomotif</a></li>
+              <li><hr class="dropdown-divider border-light"></li>
+              <li><a class="dropdown-item fw-bold" href="index.html">Lihat semua</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="relative bg-accent text-white py-[60px] md:py-[70px] px-6 text-center shadow-inner mt-12 min-h-[340px] md:min-h-[380px]">
+    <div class="absolute inset-0 z-0">
+      <img src="ASSET/jaringan.jpg" class="w-full h-full object-cover opacity-30 contrast-125" alt="TJKT Background">
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <h1 class="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tight leading-tight">
+        Teknik Jaringan Komputer & Telekomunikasi
+      </h1>
+      <p class="text-lg md:text-xl font-light text-blue-200 max-w-3xl mx-auto leading-relaxed">
+        Membangun infrastruktur digital masa depan. Menyiapkan teknisi & network engineer profesional siap bersaing di industri.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto py-12 px-6 grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+    <section class="lg:col-span-2 space-y-10">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+          Kuasai Infrastruktur & Jaringan
+        </h2>
+        <p class="text-gray-600 leading-relaxed text-base mb-10">
+          Program TJKT membekali siswa dengan pengetahuan jaringan LAN/WAN, protokol internet, keamanan siber, instalasi perangkat keras & lunak, serta dasar administrasi jaringan. Siswa siap menghadapi tantangan digital global.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <div class="flex items-center gap-5 p-4 rounded-xl hover:bg-blue-50 transition border border-transparent hover:border-blue-100">
+            <div class="bg-blue-100 text-blue-600 w-14 h-14 flex items-center justify-center rounded-2xl text-2xl">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-lg text-gray-800">Networking & LAN/WAN</h4>
+              <p class="text-sm text-gray-500">Konfigurasi Router, Switch & Firewall</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-5 p-4 rounded-xl hover:bg-blue-50 transition border border-transparent hover:border-blue-100">
+            <div class="bg-blue-100 text-blue-600 w-14 h-14 flex items-center justify-center rounded-2xl text-2xl">
+              <i class="fas fa-server"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-lg text-gray-800">Server & Cloud</h4>
+              <p class="text-sm text-gray-500">Instalasi, Virtualisasi & Manajemen Cloud</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t pt-10">
+          <h3 class="text-xl font-bold text-gray-800 mb-6 uppercase tracking-wider text-sm opacity-60">Fasilitas Laboratorium</h3>
+          <div class="divide-y divide-gray-100">
+            <div class="flex justify-between items-center py-4">
+              <span class="font-medium text-gray-700 italic">Lab Jaringan & Server</span>
+              <span class="bg-blue-600 text-white text-[11px] px-4 py-1.5 rounded-full font-bold shadow-sm">Industrial Grade</span>
+            </div>
+            <div class="flex justify-between items-center py-4">
+              <span class="font-medium text-gray-700 italic">Lab Keamanan Siber</span>
+              <span class="bg-blue-600 text-white text-[11px] px-4 py-1.5 rounded-full font-bold shadow-sm">Cyber Range</span>
+            </div>
+            <div class="flex justify-between items-center py-4">
+              <span class="font-medium text-gray-700 italic">Teaching Factory TJKT</span>
+              <span class="bg-blue-600 text-white text-[11px] px-4 py-1.5 rounded-full font-bold shadow-sm">Simulasi Proyek</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="space-y-8">
+      <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <div class="bg-accent text-white py-4 text-center font-bold tracking-widest uppercase text-sm">Status Pendaftaran</div>
+        <div class="p-8">
+          <div class="flex justify-between text-xs font-black text-gray-500 mb-3 uppercase">
+            <span>Kuota Terisi</span>
+            <span class="text-blue-600">92%</span>
+          </div>
+          <div class="w-full bg-gray-100 rounded-full h-4 mb-8 overflow-hidden border border-gray-200">
+            <div class="bg-blue-600 h-full w-[92%] progress-bar-animated progress-striped transition-all duration-1000 shadow-lg"></div>
+          </div>
+          <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-black text-sm transition-all transform hover:-translate-y-1 shadow-lg shadow-blue-200 uppercase tracking-widest">
+            Daftar Sekarang
+          </button>
+          <button class="w-full mt-4 text-gray-400 hover:text-gray-600 py-2 text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fas fa-arrow-left"></i><a href="index.html"> Kembali ke Beranda</a>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-accent rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+        <div class="overflow-hidden h-52">
+          <img src="ASSET/Alumni.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="TJKT Alumni">
+        </div>
+        <div class="p-8">
+          <i class="fas fa-quote-left text-blue-200 text-3xl mb-4"></i>
+          <p class="text-white italic text-sm leading-relaxed mb-6">
+            "Belajar di TJKT SMK Alensia mempersiapkan saya menghadapi proyek IT dunia nyata dengan percaya diri."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">A</div>
+            <div>
+              <p class="font-bold text-white text-sm">Agus Wijaya</p>
+              <p class="text-[10px] text-blue-200 font-bold uppercase">Network Technician (Alumni Angkatan 2023)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 py-8 mt-12">
+    <p class="text-gray-400 text-center text-xs font-medium tracking-widest">
+      © 2026 <span class="text-gray-600 font-bold">SMK ALENSIA</span> • TEKNIK JARINGAN KOMPUTER & TELEKOMUNIKASI.
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const toggler = document.getElementById('navbarToggler');
+    const navbarCollapse = document.getElementById('navbarNav');
+    let isClosing = false;
+
+    toggler.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      const isExpanded = this.getAttribute('aria-expanded') === 'true';
+      if(isExpanded){
+        isClosing = true;
+        navbarCollapse.classList.remove('show');
+        navbarCollapse.classList.add('collapsing');
+        this.setAttribute('aria-expanded','false');
+        setTimeout(()=>{navbarCollapse.classList.remove('collapsing'); isClosing=false;},400);
+      } else {
+        navbarCollapse.classList.add('show');
+        navbarCollapse.classList.remove('collapsing');
+        this.setAttribute('aria-expanded','true');
+      }
+    });
+
+    document.addEventListener('click', function(e){
+      if(!navbarCollapse.contains(e.target) && !toggler.contains(e.target) && !isClosing){
+        const isExpanded = toggler.getAttribute('aria-expanded') === 'true';
+        if(isExpanded){
+          isClosing = true;
+          navbarCollapse.classList.remove('show');
+          navbarCollapse.classList.add('collapsing');
+          toggler.setAttribute('aria-expanded','false');
+          setTimeout(()=>{navbarCollapse.classList.remove('collapsing'); isClosing=false;},400);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
